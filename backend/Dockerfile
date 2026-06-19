@@ -12,4 +12,7 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["npm", "run", "dev"]
+# Set to production mode
+ENV NODE_ENV=production
+
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
